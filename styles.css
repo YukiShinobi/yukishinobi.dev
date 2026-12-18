@@ -63,3 +63,35 @@
   .signal { letter-spacing: .05em; font-size: 11px; }
   .section-head { flex-wrap: wrap; }
 }
+
+/* The signature sits beside the copy, clear of all links. */
+.hero { position:relative; }
+.hero .signature { display:none; }
+@media(min-width:1160px) {
+  .hero .signature {
+    display:block; position:absolute; width:224px; height:224px;
+    right:1%; bottom:86px; pointer-events:none; opacity:.92;
+  }
+}
+.nav nav a { display:block; padding-block:7px; }
+.nav nav a::after { bottom:-2px; }
+.grid article { display:flex; flex-direction:column; align-items:flex-start; }
+.grid article p { margin:0 0 24px; }
+.grid article a { margin-top:auto; }
+.grid article:focus-within { border-color:#bd727c; }
+:focus-visible { outline:2px solid #fda4af; outline-offset:5px; }
+@media(max-width:480px) {
+  .nav { flex-wrap:wrap; gap:4px 16px; justify-content:space-between; }
+  .nav nav { gap:10px; }
+  .actions .ghost { max-width:100%; overflow-wrap:anywhere; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .nav nav a { transition:scale .25s, color .25s; }
+  .nav nav a:is(:focus-visible,:hover) { color:#fff; scale:1.085; }
+  .grid article { transition:transform .25s, border-color .25s; }
+  .primary { position:relative; overflow:hidden; }
+  .primary::after { content:''; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(115deg,transparent 25%,#fff3,transparent 70%);
+    transform:translateX(-110%); transition:transform .6s; }
+  .primary:is(:hover,:focus-visible)::after { transform:translateX(110%); }
+}
