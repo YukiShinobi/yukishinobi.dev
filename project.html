@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuki Shinobi — Project notes</title>
+<meta name="description" content="Explore Yuki Shinobi’s web apps, games and Discord tools through real screenshots and interactive demos.">
+<meta name="theme-color" content="#f5f3eb">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Sans:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="motion.css">
+</head>
+<body class="case">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+ <div class="wrap top">
+ <a class="mark" href="index.html#home" aria-label="Yuki Shinobi home"><svg viewBox="0 0 60 60" aria-hidden="true" width="42" height="42" class="crest"><path fill="currentColor" transform="rotate(0 30 30)" d="M30 0 Q32 14 46 15 L32 27 24 23Z"/><path fill="currentColor" transform="rotate(90 30 30)" d="M30 0 Q32 14 46 15 L32 27 24 23Z"/><path fill="currentColor" transform="rotate(180 30 30)" d="M30 0 Q32 14 46 15 L32 27 24 23Z"/><path fill="currentColor" transform="rotate(270 30 30)" d="M30 0 Q32 14 46 15 L32 27 24 23Z"/></svg><span>Yuki Shinobi</span></a>
+ <nav id="nav" aria-label="Sections"><a href="index.html#work" data-lamp>Work</a><a href="index.html#about" data-lamp>About</a><a href="index.html#playground" data-lamp>Playground</a></nav>
+ <div class="end"><button class="motion" data-motion-toggle aria-label="Pause motion"><svg class="i pause" width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none"><path d="M8 4v16M16 4v16"/></svg><svg class="i play" width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none"><path d="M6 4l13 8-13 8Z"/></svg></button><a class="contactlink" href="index.html#contact">Get in touch<svg class="i diagonal" width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none"><path d="M5 19 19 5 M5 5h14v14"/></svg></a>
+ <button aria-label="Toggle menu" id="menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button></div>
+ </div>
+</header>
+<main id="main"><section class="casehead wrap"><a class="back" href="index.html#work"><svg class="i left" width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none"><path d="M21 12H3m8-8-8 8 8 8"/></svg> All projects</a>
+ <div class="row"><h1 id="title"></h1><span id="type"></span></div><p class="intro" id="intro"></p><div id="links" class="actions"></div>
+ </section><section id="gallery" aria-label="Screenshots" class="wrap" hidden></section>
+ <section class="wrap section"><div class="sectionlabel"><span>01</span><span>Project notes</span><b aria-hidden="true"></b></div><div class="split"><div><h2>Background</h2><p class="intro" id="overview"></p>
+ <div id="stack"></div><h3>Current status</h3><p id="status"></p></div>
+ <div class="notes" id="features"></div></div></section>
+ <section class="wrap section"><div class="sectionlabel"><span>02</span><span>Keep exploring</span><b aria-hidden="true"></b></div><div class="nextlinks" id="other"></div></section></main>
+<footer class="wrap"><span>© <time id="year">2026</time> Yuki Shinobi</span><span class="clock">UK &nbsp; <time id="uk"></time></span><a class="back" href="index.html#home">Back to top<svg class="i diagonal" width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none"><path d="M5 19 19 5 M5 5h14v14"/></svg></a></footer>
+<dialog id="viewer" aria-label="Screenshot viewer">
+ <div class="toolbar"><strong id="vname"></strong><div><button id="zoom">Zoom in</button><button id="close" aria-label="Close viewer"><svg class="i close" width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></div>
+ <div class="pane" tabindex="0" aria-label="Image. Drag to pan when zoomed"><img id="full" draggable="false" alt=""></div>
+ <div class="viewerfoot"><button id="prev" aria-label="Previous screenshot"><svg class="i left" width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button><output id="caption"></output><button id="next" aria-label="Next screenshot"><svg class="i right" width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button></div>
+</dialog>
+<script src="motion.js"></script>
+<script src="script.js"></script>
+</body></html>

@@ -1,41 +1,27 @@
-/* Shared, opt-in interaction primitives */
-@keyframes yukiLamp {from {opacity:.2;translate:var(--from-x,0) 0}}
-@keyframes yukiTab {from {translate:var(--tab-x,0) var(--tab-y,0);scale:var(--tab-size,1) 1}}
-@keyframes yukiEnter {from {opacity:0;transform:translateY(16px)}}
-@keyframes yukiInk {from {opacity:0;transform:translateY(33px);filter:blur(8px)}}
-@keyframes yukiWave {to {transform:scaleY(.32)}}
-@keyframes yukiPulse {50% {box-shadow:0 0 0 7px #42e3b20a,0 0 18px #65e2b9a3}}
-@keyframes yukiStar {to {scale:.86;rotate:12deg}}
-@keyframes yukiScroll {0%,100% {transform:translateY(0)}65% {transform:translateY(6px);opacity:.25}}
-@keyframes yukiSweep {from {clip-path:inset(0 0 0 100%)}to {clip-path:inset(0)}}
-[data-glow]::after {content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(330px circle at var(--glow-x,50%) var(--glow-y,50%),#64c5ff17,transparent);opacity:0;transition:opacity .35s}
-@media(prefers-reduced-motion:no-preference) {
-  html:not(:has([data-paused])) {scroll-behavior:smooth}
-  [data-enter] {animation:yukiEnter .66s cubic-bezier(.2,1,.22,1) backwards}
-  [data-lamp]:is(:hover,:focus-visible)::after {animation:yukiLamp .37s cubic-bezier(.2,.88,.28,1)}
-  [data-filter][aria-pressed=true]::before {animation:yukiTab .34s cubic-bezier(.2,1,.26,1.06)}
-  [data-wave] i {animation:yukiWave .64s ease-in-out calc(-.17s * var(--i)) infinite alternate}
-  .intro h1 b {animation:yukiInk .82s cubic-bezier(.16,.84,.16,1) .05s backwards}
-  .intro h1 span+span b {animation-delay:.14s}
-  .intro h2 {animation-delay:.2s}
-  .intro p {animation-delay:.26s}
-  .intro .actions {animation-delay:.32s}
-  .availability i {animation:yukiPulse 2.7s ease-in-out infinite}
-  .scrollcue i::after {animation:yukiScroll 2.2s infinite}
-  .mast.open nav {animation:yukiEnter .26s ease-out}
-  .gallery {animation:yukiSweep .68s cubic-bezier(.2,.92,.24,1)}
-  #target:enabled svg {animation:yukiStar .95s ease-in-out infinite alternate}
-  @media (hover:hover) {
-    [data-glow]:hover::after {opacity:1}
-    [data-glow] :is(.cover,[data-tilt]) {transition:transform .6s cubic-bezier(.22,.73,.28,1)}
-    [data-glow]:hover :is(.cover,[data-tilt]) {transform:perspective(850px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) scale(1.08)}
-    [data-glow] .glyph {transition:transform .45s cubic-bezier(.2,1,.36,1)}
-    [data-glow]:hover .glyph {transform:translateY(-4px) rotate(-5deg)}
-  }
+@keyframes arrival{from{opacity:0;transform:translateY(16px)}}
+@keyframes press{from{opacity:0;transform:translate(8%,12%) rotate(9deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(:has([data-paused])){scroll-behavior:smooth}
+ body:not([data-paused]) [data-enter],body:not([data-paused]) h1 span,body:not([data-paused]) .entry[open] .info,body:not([data-paused]) .demo:not([hidden]){animation:arrival .54s var(--ease) backwards}
+ .bio h1 span+span{animation-delay:.07s!important}
+ .bio p,.bio .actions{animation-delay:.15s!important}
+ body:not([data-paused]) .mat{animation:press .8s var(--ease)}
+ body:not([data-paused]) .seal-text{animation:spin 22s linear infinite}
+ body:not([data-paused]) #target:enabled svg{animation:spin 5s linear infinite}
+ .i,.stamp,.crest,nav a:before,.alt,.solid,.thumbs button,.entry summary img,.strip img,.motion,.seal,.task{transition:transform .36s var(--ease),background-color .22s,color .22s,border-color .2s}
+ @media(hover:hover){
+ .mark:hover .crest{transform:rotate(100deg)}
+ .stamp:hover{transform:rotate(20deg) scale(1.08)}
+ .solid:hover .down{transform:translateY(3px)}
+ .solid:hover .diagonal,.out:hover .i,.contactlink:hover .i{transform:translate(2px,-2px)}
+ .thumbs button:hover{transform:translateY(-5px) scale(1.16)}
+ .entry summary:hover img{transform:rotate(-5deg) scale(1.14)}
+ .strip:hover img:first-child{transform:rotate(-3deg)}
+ .strip:hover img:nth-child(2){transform:rotate(5deg)}
+ .task:hover{transform:translateY(-2px)}
+ }
 }
-[data-paused] *, [data-paused] *::before, [data-paused] *::after {transition:none!important;animation:none!important}
-[data-paused] [data-glow]::after {display:none}
-[data-paused] [data-glow]:hover :is(.cover,[data-tilt],.glyph) {transform:none}
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
-}
+[data-paused] *,[data-paused] *::before{animation:none!important;transition:none!important}
+[data-paused] .seal-text{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
