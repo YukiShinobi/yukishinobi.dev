@@ -63,3 +63,7 @@ The first version is intentionally static. A personal site should not need a lar
 - [Project Creation](https://project-creation-theta.vercel.app/) — gamified fitness PWA undergoing integration and acceptance testing.
 
 This repository is the personal portfolio **source**, not the Simply Management website or the Project Creation app. Update the rendered portfolio separately if featured projects or live links should be shown to visitors.
+
+## Inspect the portfolio locally
+
+Serve the checkout with `python -m http.server 8000 --bind 127.0.0.1`. Review [index.html](index.html), [script.js](script.js), and the [project detail template](project.html) together, including the bundled [sorting visualizer](sorter/). For each featured project, distinguish its live URL, repository and demo status. Check navigation and images at desktop and phone widths before publishing. This is a source-level documentation review; it does not assert that the hosted portfolio has changed.
